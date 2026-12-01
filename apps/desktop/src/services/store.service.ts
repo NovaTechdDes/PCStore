@@ -66,3 +66,25 @@ export const setServerUrl = async (url: string) => {
     console.warn("No se pudo guardar server_url en Tauri store:", e);
   }
 };
+
+// --- Productos ya publicados en Facebook (se guardan solo en esta PC) ---
+const KEY_PUBLICADOS_FB = "fb_publicados";
+
+export const getPublicadosFB = async (): Promise<number[]> => {
+  try {
+    const ids = await appStore.get<number[]>(KEY_PUBLICADOS_FB);
+    return Array.isArray(ids) ? ids : [];
+  } catch (e) {
+    console.warn("No se pudieron leer los publicados de Facebook:", e);
+    return [];
+  }
+};
+
+export const setPublicadosFB = async (ids: number[]) => {
+  try {
+    await appStore.set(KEY_PUBLICADOS_FB, ids);
+    await appStore.save();
+  } catch (e) {
+    console.warn("No se pudieron guardar los publicados de Facebook:", e);
+  }
+};

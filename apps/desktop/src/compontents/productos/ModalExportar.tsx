@@ -2,28 +2,36 @@ import { useState } from 'react';
 import CloseIcon from '@mui/icons-material/Close';
 import IosShareIcon from '@mui/icons-material/IosShare';
 import WhatsAppIcon from '@mui/icons-material/WhatsApp';
+import FacebookIcon from '@mui/icons-material/Facebook';
 import { openUrl } from '@tauri-apps/plugin-opener';
 import { Producto } from '../../interface';
 import { mensaje } from '../../helper/mensaje';
+import { AsistenteFacebook } from './AsistenteFacebook';
 
 interface Props {
   productos: Producto[];
   setShowModal: (value: boolean) => void;
 }
 
-type TypeExportar = 'whatsapp';
+type TypeExportar = 'whatsapp' | 'facebook';
 
 const NUMEROS_WHATSAPP = ['3456430019', '3456476142'];
 
 export const ModalExportar = ({ productos, setShowModal }: Props) => {
   const [tipo, setTipo] = useState<TypeExportar>('whatsapp');
   const [numero, setNumero] = useState<string>(NUMEROS_WHATSAPP[0]);
+  const [verAsistenteFB, setVerAsistenteFB] = useState(false);
 
   const productosConStock = productos.filter((p) => (p.Stock ?? 0) > 0);
 
   const handleExportar = async () => {
     if (productosConStock.length === 0) {
       mensaje('No hay productos con stock para exportar', 'error');
+      return;
+    }
+
+    if (tipo === 'facebook') {
+      setVerAsistenteFB(true);
       return;
     }
 
@@ -38,6 +46,10 @@ export const ModalExportar = ({ productos, setShowModal }: Props) => {
       mensaje('No se pudo abrir WhatsApp', 'error');
     }
   };
+
+  if (verAsistenteFB) {
+    return <AsistenteFacebook productos={productosConStock} onClose={() => setShowModal(false)} />;
+  }
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm transition-all duration-200 animate-fade-in overflow-y-auto">
@@ -80,6 +92,18 @@ export const ModalExportar = ({ productos, setShowModal }: Props) => {
               />
               <WhatsAppIcon className="w-4 h-4 text-green-500" />
               WhatsApp
+            </label>
+            <label className="flex items-center gap-2.5 cursor-pointer text-xs font-bold text-slate-700 dark:text-zinc-200 mt-3">
+              <input
+                type="radio"
+                name="tipoExportar"
+                value="facebook"
+                checked={tipo === 'facebook'}
+                onChange={(e) => setTipo(e.target.value as TypeExportar)}
+                className="w-4 h-4 accent-amber-500 cursor-pointer"
+              />
+              <FacebookIcon className="w-4 h-4 text-blue-600" />
+              Facebook
             </label>
           </div>
 

@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { actualizarProducto, actualizarStock, crearProducto, getProductoVenta, getProductos } from "../services";
+import { actualizarProducto, actualizarStock, crearProducto, getProductoPorId, getProductoVenta, getProductos } from "../services";
 import { ActualizarProductoDTO, AjustarStockDTO, CrearProductoDTO } from "../interface";
 
 export const useProductos = () => {
@@ -40,6 +40,14 @@ export const startActualizarStock = () => {
       queryClient.invalidateQueries({ queryKey: ["productos"] });
     },
   })
+};
+
+export const useProducto = (id: number | undefined) => {
+  return useQuery({
+    queryKey: ["producto", id],
+    enabled: !!id,
+    queryFn: () => getProductoPorId(id!),
+  });
 };
 
 export const startGetProductoVenta = (codigo: string) => {

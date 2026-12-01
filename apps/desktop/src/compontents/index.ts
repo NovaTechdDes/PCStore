@@ -17,6 +17,7 @@ export * from "./productos/ModalMovimiento";
 export * from "./productos/MovimientoItem";
 export * from "./productos/ModalViewImg";
 export * from "./productos/ModalExportar";
+export * from "./productos/AsistenteFacebook";
 
 //Marcas
 export * from './marcas/MarcaItem'

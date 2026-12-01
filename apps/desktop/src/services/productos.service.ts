@@ -157,6 +157,20 @@ export const getCodigoProducto = async(codigoInterno: string) => {
   }
 };
 
+export const getProductoPorId = async (id: number): Promise<Producto | null> => {
+  try {
+    const { data } = await api.get(`/productos/${id}`);
+
+    if (data.ok) {
+      return data.data;
+    }
+    return null;
+  } catch (error) {
+    console.error(error);
+    throw error;
+  }
+};
+
 export const getProductoVenta = async(codigo: string) => {
   try {
     const { data } = await api.get(`/productos/venta/${codigo}`);
